@@ -4,44 +4,77 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Organigrama - Laboratorios Azteca, Quántica & Mexíca</title>
+  <!-- Tipografía Poppins de Google Fonts (Estilo Mexíca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1e3a8a;
-      --secondary: #0d9488;
-      --accent: #d97706;
-      --danger: #dc2626;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
+      /* Paleta Maestra Laboratorios Mexíca */
+      --color-primary: #0065F8;
+      --color-primary-alt: #2872FA;
+      --color-secondary: #4300FF;
+      --color-accent-cyan: #00F3FD;
+      --color-accent-coral: #FF3F33;
+      --color-accent-coral-soft: #FF7D68;
+      --color-accent-lilac: #C883FF;
+
+      /* Superficies y Fondos */
+      --color-bg: #FAFBFC;
+      --surface: #FFFFFF;
+      --surface-secondary: #EBF0FE;
+      --surface-muted: #F2F5F7;
+
+      /* Textos, Bordes y Geometría */
+      --text: #0F172A;
+      --text-muted: #526071;
+      --color-border: #E1E8ED;
+      --radius-md: 8px;
+      --shadow-main: none;
+      --font-main: 'Poppins', system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      font-family: var(--font-main);
+      background-color: var(--color-bg);
       color: var(--text);
-      line-height: 1.5;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
       padding-bottom: 60px;
     }
 
+    /* Encabezado Tecnológico y Vibrante */
     header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-      color: white;
-      padding: 2rem 1rem;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: #FFFFFF;
+      padding: 60px 1.5rem;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: var(--shadow-main);
+      border-bottom: 3px solid var(--color-accent-cyan);
     }
 
-    header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.4rem; }
-    header p { color: #93c5fd; font-size: 0.95rem; }
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
 
+    header p {
+      color: var(--surface-secondary);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 400;
+    }
+
+    /* Controles y Contenedor Ancho (1290px) */
     .controls {
-      max-width: 1280px;
-      margin: 1.5rem auto;
-      padding: 0 1rem;
+      max-width: 1290px;
+      margin: 2rem auto 1rem;
+      padding: 0 1.25rem;
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
@@ -49,35 +82,94 @@
       align-items: center;
     }
 
-    .search-box { flex: 1; min-width: 260px; }
+    .search-box { flex: 1; min-width: 280px; }
     .search-box input {
       width: 100%;
-      padding: 0.65rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      height: 44px;
+      padding: 0 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-main);
+      font-size: 14px;
+      color: var(--text);
       outline: none;
-      background: white;
+      background: var(--surface);
+      transition: border-color 0.2s ease;
     }
-    .search-box input:focus { border-color: var(--primary); }
+    .search-box input:focus {
+      border-color: var(--color-primary);
+    }
 
     .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .filter-btn {
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--border);
-      background-color: white;
-      border-radius: 6px;
+      min-height: 40px;
+      padding: 5px 18px;
+      border: 1px solid var(--color-border);
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-md);
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.2s;
+      font-family: var(--font-main);
+      font-size: 14.5px;
+      font-weight: 500;
+      text-transform: none;
+      box-shadow: var(--shadow-main);
+      transition: all 0.2s ease;
     }
-    .filter-btn:hover { background-color: #f1f5f9; }
+    .filter-btn:hover {
+      background-color: var(--surface-secondary);
+      border-color: var(--color-primary-alt);
+      color: var(--color-primary);
+    }
     .filter-btn.active {
-      background-color: var(--primary);
-      color: white;
-      border-color: var(--primary);
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
     }
+
+    /* Leyenda de Niveles Jerárquicos */
+    .legend-bar {
+      max-width: 1290px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .legend-inner {
+      background: var(--surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.5rem;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .dot-n1 { background: var(--color-primary); }
+    .dot-n2 { background: var(--color-secondary); }
+    .dot-n3 { background: var(--color-accent-cyan); border: 1px solid #00B8C4; }
+    .dot-n4 { background: var(--color-accent-lilac); }
+    .dot-n5 { background: var(--surface); border: 1.5px solid #94A3B8; }
 
     .container {
       max-width: 100%;
@@ -85,10 +177,10 @@
       padding: 1rem 2rem;
     }
 
-    /* Estructura Árbol CSS */
+    /* Estructura Árbol CSS Único */
     .tree { display: inline-flex; justify-content: center; min-width: 100%; }
     .tree ul {
-      padding-top: 22px;
+      padding-top: 24px;
       position: relative;
       display: flex;
       justify-content: center;
@@ -98,60 +190,75 @@
       text-align: center;
       list-style-type: none;
       position: relative;
-      padding: 22px 6px 0 6px;
+      padding: 24px 8px 0 8px;
     }
 
     .tree li::before, .tree li::after {
       content: '';
       position: absolute; top: 0; right: 50%;
-      border-top: 2px solid var(--border);
-      width: 50%; height: 22px;
+      border-top: 2px solid var(--color-border);
+      width: 50%; height: 24px;
     }
 
     .tree li::after {
       right: auto; left: 50%;
-      border-left: 2px solid var(--border);
+      border-left: 2px solid var(--color-border);
     }
 
     .tree li:only-child::after, .tree li:only-child::before { display: none; }
     .tree li:only-child { padding-top: 0; }
     .tree li:first-child::before, .tree li:last-child::after { border: none; }
-    .tree li:last-child::before { border-right: 2px solid var(--border); border-radius: 0 6px 0 0; }
-    .tree li:first-child::after { border-radius: 6px 0 0 0; }
+    .tree li:last-child::before { border-right: 2px solid var(--color-border); border-radius: 0 var(--radius-md) 0 0; }
+    .tree li:first-child::after { border-radius: var(--radius-md) 0 0 0; }
     .tree ul ul::before {
       content: '';
       position: absolute; top: 0; left: 50%;
-      border-left: 2px solid var(--border);
-      width: 0; height: 22px;
+      border-left: 2px solid var(--color-border);
+      width: 0; height: 24px;
     }
 
-    /* Lista vertical para ramas densas (Matriz y Sucursales) */
+    /* Lista vertical para ramas densas */
     .vertical-stack {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding-top: 16px;
+      gap: 11px;
+      padding-top: 18px;
       position: relative;
     }
     .vertical-stack::before {
       content: '';
       position: absolute; top: 0; left: 50%;
-      border-left: 2px solid var(--border);
-      height: 16px;
+      border-left: 2px solid var(--color-border);
+      height: 18px;
     }
 
-    /* Tarjeta Empleado */
+    /* Sub-apoyo anidado debajo de Admin Sucursal */
+    .sub-team-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+      padding-left: 14px;
+      border-left: 2px dashed #CBD5E1;
+      width: 235px;
+    }
+    .sub-team-stack .card {
+      width: 218px;
+    }
+
+    /* Tarjeta Empleado - Base */
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px;
-      width: 230px;
+      background: var(--surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      width: 235px;
       display: inline-block;
       text-decoration: none;
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-main);
       transition: all 0.2s ease;
       cursor: pointer;
       position: relative;
@@ -159,101 +266,152 @@
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
-      border-color: var(--primary);
+      transform: translateY(-2px);
+      border-color: var(--color-primary);
     }
+
+    /* ======================================================= */
+    /* ESTILOS POR NIVEL JERÁRQUICO (1, 2, 3, 4 y 5)           */
+    /* ======================================================= */
+
+    /* Nivel 1: Dirección General (Azul Eléctrico Sólido) */
+    .card.level-1 {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-alt) 100%);
+      border: 2px solid var(--color-primary);
+      color: #FFFFFF;
+      width: 265px;
+    }
+    .card.level-1 .info .nombre { color: #FFFFFF; font-size: 0.92rem; }
+    .card.level-1 .info .puesto { color: var(--surface-secondary); }
+    .card.level-1 .code { background: rgba(255,255,255,0.2); color: #FFFFFF; }
+    .card.level-1 .badge-lvl { background: var(--color-accent-cyan); color: #0F172A; font-weight: 700; }
+    .card.level-1 .avatar { background: #FFFFFF; color: var(--color-primary); border-color: #FFFFFF; }
+    .card.level-1 .card-extra { border-top-color: rgba(255,255,255,0.25); color: #E0FDFE; }
+
+    /* Nivel 2: Líderes / Coordinaciones de Área (Índigo #4300FF) */
+    .card.level-2 {
+      background-color: #F6F3FF;
+      border: 1px solid #D6C7FF;
+      border-top: 4px solid var(--color-secondary);
+    }
+    .card.level-2 .badge-lvl {
+      background: var(--color-secondary);
+      color: #FFFFFF;
+    }
+
+    /* Nivel 3: Responsables Sanitarios (Cian #00F3FD) */
+    .card.level-3 {
+      background-color: #ECFCFF;
+      border: 1px solid #A5F3FC;
+      border-top: 4px solid var(--color-accent-cyan);
+    }
+    .card.level-3 .badge-lvl {
+      background: #00B8C4;
+      color: #FFFFFF;
+    }
+
+    /* Nivel 4: Administradores de Sucursal (Lila #C883FF) */
+    .card.level-4 {
+      background-color: #FCF7FF;
+      border: 1px solid #E9D5FF;
+      border-top: 4px solid var(--color-accent-lilac);
+    }
+    .card.level-4 .badge-lvl {
+      background: #9333EA;
+      color: #FFFFFF;
+    }
+
+    /* Nivel 5: Operación, Proceso y Apoyo (Blanco + Borde Marca) */
+    .card.level-5 {
+      background-color: var(--surface);
+    }
+    .card.brand-azteca { border-left: 4px solid var(--color-primary); }
+    .card.brand-quantica { border-left: 4px solid #00B8C4; }
+    .card.brand-mexica { border-left: 4px solid var(--color-secondary); }
+    .card.brand-central { border-left: 4px solid #94A3B8; }
 
     .card.vacante {
       border-style: dashed;
-      background-color: #fef2f2;
-      border-color: #fca5a5;
+      background-color: #FFF5F5;
+      border-color: var(--color-accent-coral-soft);
     }
-
-    .card.brand-azteca { border-left: 4px solid #1d4ed8; }
-    .card.brand-quantica { border-left: 4px solid #0891b2; }
-    .card.brand-mexica { border-left: 4px solid #059669; }
-    .card.brand-matriz { border-left: 4px solid #4338ca; }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       gap: 4px;
     }
 
     .code {
       font-size: 0.72rem;
       font-weight: 700;
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 2px 6px;
-      border-radius: 4px;
+      background: var(--surface-secondary);
+      color: var(--color-primary);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
-    .badge-multi {
-      font-size: 0.65rem;
-      background: #fef3c7;
-      color: #92400e;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-
-    .badge-vacante {
-      font-size: 0.65rem;
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-
-    .badge-brand {
-      font-size: 0.65rem;
-      background: #f1f5f9;
-      color: #475569;
-      padding: 2px 6px;
-      border-radius: 4px;
+    .badge-lvl, .badge-multi, .badge-vacante, .badge-listo, .badge-brand, .badge-matriz-tag {
+      font-size: 0.63rem;
+      padding: 2px 7px;
+      border-radius: 6px;
       font-weight: 600;
     }
+
+    .badge-multi { background: #F5E8FF; color: var(--color-secondary); }
+    .badge-vacante { background: #FFE5E3; color: var(--color-accent-coral); }
+    .badge-listo { background: #E0FDFE; color: #005F6B; }
+    .badge-brand { background: var(--surface-muted); color: var(--text-muted); font-weight: 500; }
+    .badge-matriz-tag { background: var(--color-primary); color: #FFFFFF; }
 
     .card-body { display: flex; gap: 10px; align-items: center; }
 
     .avatar {
-      width: 44px; height: 44px;
+      width: 42px; height: 42px;
       border-radius: 50%;
-      background: #e2e8f0;
+      background: var(--surface-secondary);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; color: var(--primary);
-      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 0.82rem;
       flex-shrink: 0;
       overflow: hidden;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--color-border);
     }
 
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .info .nombre { font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.25; }
-    .info .puesto { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; line-height: 1.25; }
+    .info .nombre {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .info .puesto {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
 
     .card-extra {
       margin-top: 8px;
       padding-top: 6px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 0.69rem;
-      color: var(--secondary);
-      font-weight: 600;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.68rem;
+      color: var(--color-secondary);
+      font-weight: 500;
       line-height: 1.3;
     }
 
-    .card.dimmed { opacity: 0.25; }
+    .card.dimmed { opacity: 0.2; }
 
     /* Modales */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.55);
       backdrop-filter: blur(4px);
       display: none; justify-content: center; align-items: center;
       z-index: 1000; padding: 1rem;
@@ -262,69 +420,125 @@
     .modal-overlay.open { display: flex; }
 
     .modal-content {
-      background: white;
-      width: 100%; max-width: 680px;
-      border-radius: 12px;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+      background: var(--surface);
+      border: 1px solid var(--color-border);
+      width: 100%; max-width: 720px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-main);
       max-height: 90vh; overflow-y: auto;
-      padding: 1.75rem;
+      padding: 2rem;
       position: relative;
     }
 
     .close-btn {
       position: absolute; top: 1rem; right: 1rem;
-      border: none; background: #f1f5f9;
-      width: 34px; height: 34px; border-radius: 50%;
-      cursor: pointer; font-size: 1.3rem;
+      border: 1px solid var(--color-border);
+      background: var(--surface-muted);
+      width: 36px; height: 36px;
+      border-radius: var(--radius-md);
+      cursor: pointer; font-size: 1.2rem;
       display: flex; align-items: center; justify-content: center;
       color: var(--text-muted);
+      transition: all 0.2s ease;
     }
-    .close-btn:hover { background: #e2e8f0; color: var(--text); }
+    .close-btn:hover {
+      background: var(--surface-secondary);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
 
-    .modal-header { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.4rem; padding-right: 2rem; }
+    .modal-header {
+      display: flex; gap: 1rem; align-items: center;
+      margin-bottom: 1.5rem; padding-right: 2.5rem;
+    }
     .modal-avatar {
       width: 68px; height: 68px; border-radius: 50%;
-      background: #e2e8f0; color: var(--primary);
+      background: var(--surface-secondary);
+      color: var(--color-primary);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; font-weight: bold; overflow: hidden; flex-shrink: 0;
-      border: 2px solid var(--primary);
+      font-size: 1.4rem; font-weight: 700; overflow: hidden; flex-shrink: 0;
+      border: 2px solid var(--color-primary);
     }
     .modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .modal-section { margin-bottom: 1.2rem; }
+    .modal-section { margin-bottom: 1.35rem; }
     .modal-section h4 {
-      font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);
-      letter-spacing: 0.05em; margin-bottom: 0.45rem;
-      border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 5px;
     }
-    .modal-section ul { list-style: disc; padding-left: 1.3rem; font-size: 0.9rem; }
-    .modal-section li { margin-bottom: 0.25rem; }
-    .modal-section p { font-size: 0.92rem; }
+    .modal-section ul { list-style: disc; padding-left: 1.3rem; font-size: 14px; }
+    .modal-section li { margin-bottom: 0.3rem; }
+    .modal-section p { font-size: 14px; }
 
     .empty-placeholder {
-      color: #94a3b8;
+      color: var(--text-muted);
       font-style: italic;
-      font-size: 0.88rem;
+      font-size: 14px;
     }
 
-    .kpi-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.5rem; }
-    .kpi-table th, .kpi-table td { border: 1px solid #e2e8f0; padding: 7px 10px; text-align: left; }
-    .kpi-table th { background: #f8fafc; font-weight: 600; color: var(--text); }
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 0.5rem;
+    }
+    .kpi-table th, .kpi-table td {
+      border: 1px solid var(--color-border);
+      padding: 12px;
+      text-align: left;
+    }
+    .kpi-table th {
+      background: var(--surface-secondary);
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    .kpi-table tbody tr:nth-child(even) {
+      background-color: var(--color-bg);
+    }
 
     .multi-roles-list {
-      background: #fffbeb; padding: 0.8rem 1rem;
-      border-radius: 8px; border: 1px solid #fde68a;
-      margin-bottom: 1.2rem; font-size: 0.85rem;
+      background: var(--surface-secondary);
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid #C7D7FE;
+      margin-bottom: 1.35rem;
+      font-size: 13.5px;
     }
-    .multi-roles-list ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+    .multi-roles-list strong { color: var(--color-primary); }
+    .multi-roles-list ul { padding-left: 1.2rem; margin-top: 0.35rem; }
 
-    .modal-footer { margin-top: 1.5rem; text-align: right; border-top: 1px solid #f1f5f9; padding-top: 1rem; }
-    .btn-print {
-      background: var(--primary); color: white; border: none;
-      padding: 0.55rem 1.1rem; border-radius: 6px;
-      cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    .modal-footer {
+      margin-top: 1.5rem;
+      text-align: right;
+      border-top: 1px solid var(--color-border);
+      padding-top: 1rem;
     }
-    .btn-print:hover { background: #1e40af; }
+    .btn-print {
+      min-height: 40px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 5px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-weight: 500;
+      font-size: 15px;
+      text-transform: none;
+      box-shadow: var(--shadow-main);
+      transition: background-color 0.2s ease;
+    }
+    .btn-print:hover { background: var(--color-secondary); }
+
+    @media (max-width: 768px) {
+      header { padding: 50px 1rem; }
+    }
 
     @media print {
       body * { visibility: hidden; }
@@ -338,19 +552,33 @@
 
   <header>
     <h1>Laboratorios Azteca, Quántica & Mexíca</h1>
-    <p>Organigrama General, Cobertura Sanitaria y Fichas de Puesto</p>
+    <p>Organigrama Unificado por Niveles Jerárquicos y Fichas de Puesto</p>
   </header>
 
   <div class="controls">
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar por nombre, puesto, sucursal o código (ej. 1.2, Q. Araceli, Tetela)..." onkeyup="filterCards()">
+      <input type="text" id="searchInput" placeholder="Buscar por nombre, puesto, sucursal o código (ej. 2.6b, Matriz, Q. Araceli, Chignahuapan)..." onkeyup="filterCards()">
     </div>
     <div class="filters">
-      <button class="filter-btn active" onclick="filterBrand('all', this)">Todas las Áreas</button>
-      <button class="filter-btn" onclick="filterBrand('matriz', this)">Dirección y Matriz</button>
-      <button class="filter-btn" onclick="filterBrand('azteca', this)">Azteca</button>
+      <button class="filter-btn active" onclick="filterBrand('all', this)">Todo el Árbol</button>
+      <button class="filter-btn" onclick="filterBrand('lideres', this)">Dirección y Líderes</button>
+      <button class="filter-btn" onclick="filterBrand('sanitario', this)">Resp. Sanitarios</button>
+      <button class="filter-btn" onclick="filterBrand('admin_sucursal', this)">Admin. Sucursal</button>
+      <button class="filter-btn" onclick="filterBrand('azteca', this)">Azteca (inc. Matriz)</button>
       <button class="filter-btn" onclick="filterBrand('quantica', this)">Quántica</button>
       <button class="filter-btn" onclick="filterBrand('mexica', this)">Mexíca</button>
+    </div>
+  </div>
+
+  <!-- Leyenda Visual de Niveles Jerárquicos -->
+  <div class="legend-bar">
+    <div class="legend-inner">
+      <span class="legend-title">Niveles Jerárquicos:</span>
+      <span class="legend-item"><span class="dot dot-n1"></span> Nivel 1 · Dirección General</span>
+      <span class="legend-item"><span class="dot dot-n2"></span> Nivel 2 · Líderes de Área</span>
+      <span class="legend-item"><span class="dot dot-n3"></span> Nivel 3 · Responsables Sanitarios</span>
+      <span class="legend-item"><span class="dot dot-n4"></span> Nivel 4 · Administradores de Sucursal</span>
+      <span class="legend-item"><span class="dot dot-n5"></span> Nivel 5 · Operación, Proceso y Apoyo</span>
     </div>
   </div>
 
@@ -358,11 +586,13 @@
     <div class="tree">
       <ul>
         <li>
-          <!-- 1.1 Dirección General -->
-          <div class="card brand-matriz" data-id="1.1" data-brand="matriz" onclick="openModal('1.1')">
+          <!-- ================================================= -->
+          <!-- NIVEL 1: DIRECCIÓN GENERAL                        -->
+          <!-- ================================================= -->
+          <div class="card level-1" data-id="1.1" data-brand="lideres" onclick="openModal('1.1')">
             <div class="card-header">
               <span class="code">1.1</span>
-              <span class="badge-multi">Multi-rol</span>
+              <span class="badge-lvl">Nivel 1 · Dirección</span>
             </div>
             <div class="card-body">
               <div class="avatar"><img src="fotos/eduardo.jpg" alt="ER" onerror="this.remove()">ER</div>
@@ -371,33 +601,37 @@
                 <div class="puesto">Director General</div>
               </div>
             </div>
-            <div class="card-extra">Resp. Sanitario: Azteca Ximentla (3.1) y Ocotlán (3.2)</div>
+            <div class="card-extra">También Resp. Sanitario: Azteca Ximentla (3.1) y Ocotlán (3.2)</div>
           </div>
 
+          <!-- ================================================= -->
+          <!-- NIVELES 2, 3, 4 Y 5 EN UN SOLO ÁRBOL CONTINUO     -->
+          <!-- ================================================= -->
           <ul>
-            <!-- Rama 1.2 Finanzas -->
+
+            <!-- NIVEL 2: 1.2 Finanzas -->
             <li>
-              <div class="card brand-matriz" data-id="1.2" data-brand="matriz" onclick="openModal('1.2')">
+              <div class="card level-2" data-id="1.2" data-brand="lideres" onclick="openModal('1.2')">
                 <div class="card-header">
                   <span class="code">1.2</span>
-                  <span class="badge-brand">Matriz</span>
+                  <span class="badge-lvl">Nivel 2 · Líder Área</span>
                 </div>
                 <div class="card-body">
                   <div class="avatar"><img src="fotos/oscar.jpg" alt="CO" onerror="this.remove()">CO</div>
                   <div class="info">
                     <div class="nombre">C.P. Oscar</div>
-                    <div class="puesto">Jefe de Finanzas y Contabilidad</div>
+                    <div class="puesto">Coordinación de Finanzas y Contabilidad</div>
                   </div>
                 </div>
               </div>
             </li>
 
-            <!-- Rama 1.3 Comercial -->
+            <!-- NIVEL 2: 1.3 Comercial y Visitas Médicas -->
             <li>
-              <div class="card brand-matriz" data-id="1.3" data-brand="matriz" onclick="openModal('1.3')">
+              <div class="card level-2" data-id="1.3" data-brand="lideres" onclick="openModal('1.3')">
                 <div class="card-header">
                   <span class="code">1.3</span>
-                  <span class="badge-multi">Multi-rol</span>
+                  <span class="badge-lvl">Nivel 2 · Líder Área</span>
                 </div>
                 <div class="card-body">
                   <div class="avatar"><img src="fotos/wendolyne.jpg" alt="QW" onerror="this.remove()">QW</div>
@@ -406,12 +640,13 @@
                     <div class="puesto">Jefe Comercial y Visitas Médicas</div>
                   </div>
                 </div>
-                <div class="card-extra">Resp. Sanitario: Mexíca Chignahuapan (3.6) y Tetela (3.7)</div>
+                <div class="card-extra">También Resp. Sanitario Mexíca (3.6 y 3.7)</div>
               </div>
 
+              <!-- Nivel 5: Equipo Comercial -->
               <div class="vertical-stack">
-                <div class="card brand-matriz" data-id="5.2" data-brand="matriz" onclick="openModal('5.2')">
-                  <div class="card-header"><span class="code">5.2</span><span class="badge-brand">Comercial</span></div>
+                <div class="card level-5 brand-central" data-id="5.2" data-brand="lideres" onclick="openModal('5.2')">
+                  <div class="card-header"><span class="code">5.2</span><span class="badge-listo">Ficha lista</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/isidro.jpg" alt="QI" onerror="this.remove()">QI</div>
                     <div class="info">
@@ -421,25 +656,36 @@
                   </div>
                 </div>
 
-                <div class="card brand-matriz" data-id="5.3" data-brand="matriz" onclick="openModal('5.3')">
-                  <div class="card-header"><span class="code">5.3</span><span class="badge-multi">Multi-rol</span></div>
+                <div class="card level-5 brand-central" data-id="5.3a" data-brand="lideres" onclick="openModal('5.3a')">
+                  <div class="card-header"><span class="code">5.3a</span><span class="badge-listo">Ficha lista</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/hugo.jpg" alt="MH" onerror="this.remove()">MH</div>
                     <div class="info">
-                      <div class="nombre">Q. Marypaz & Mtro. Hugo</div>
-                      <div class="puesto">Prospección de Alianzas</div>
+                      <div class="nombre">Mtro. Hugo</div>
+                      <div class="puesto">Prospección de Alianzas e Instituciones</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card level-5 brand-central" data-id="5.3b" data-brand="lideres" onclick="openModal('5.3b')">
+                  <div class="card-header"><span class="code">5.3b</span><span class="badge-listo">Ficha lista</span></div>
+                  <div class="card-body">
+                    <div class="avatar"><img src="fotos/marypaz.jpg" alt="MP" onerror="this.remove()">MP</div>
+                    <div class="info">
+                      <div class="nombre">Q. Marypaz</div>
+                      <div class="puesto">Prospección Alianzas y Soporte Técnico</div>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
 
-            <!-- Rama 1.4 Proceso y Calidad -->
+            <!-- NIVEL 2: 1.4 Proceso y Calidad (Procesos en Matriz Ximentla) -->
             <li>
-              <div class="card brand-matriz" data-id="1.4" data-brand="matriz" onclick="openModal('1.4')">
+              <div class="card level-2" data-id="1.4" data-brand="lideres" onclick="openModal('1.4')">
                 <div class="card-header">
                   <span class="code">1.4</span>
-                  <span class="badge-multi">Multi-rol</span>
+                  <span class="badge-lvl">Nivel 2 · Líder Área</span>
                 </div>
                 <div class="card-body">
                   <div class="avatar"><img src="fotos/araceli.jpg" alt="QA" onerror="this.remove()">QA</div>
@@ -448,79 +694,79 @@
                     <div class="puesto">Jefe Proceso, Verif. y Calidad</div>
                   </div>
                 </div>
-                <div class="card-extra">Resp. San. Quántica (3.4, 3.5) + Hematología (4.2)</div>
+                <div class="card-extra">También Resp. Sanitario Quántica (3.4 y 3.5)</div>
               </div>
 
+              <!-- Nivel 5: Áreas de Proceso (Matriz Ximentla) y Logística -->
               <div class="vertical-stack">
-                <div class="card brand-matriz" data-id="4.1" data-brand="matriz" onclick="openModal('4.1')">
-                  <div class="card-header"><span class="code">4.1</span><span class="badge-brand">Matriz</span></div>
+                <div class="card level-5 brand-azteca" data-id="4.1" data-brand="azteca" onclick="openModal('4.1')">
+                  <div class="card-header"><span class="code">4.1</span><span class="badge-listo">Ficha lista</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/zuleyma.jpg" alt="QZ" onerror="this.remove()">QZ</div>
                     <div class="info">
                       <div class="nombre">Q. Zuleyma</div>
-                      <div class="puesto">Resp. Química Clínica</div>
+                      <div class="puesto">Resp. Química Clínica (Matriz)</div>
                     </div>
                   </div>
                 </div>
 
-                <div class="card brand-matriz" data-id="4.2" data-brand="matriz" onclick="openModal('4.2')">
-                  <div class="card-header"><span class="code">4.2</span><span class="badge-multi">Multi-rol</span></div>
+                <div class="card level-5 brand-azteca" data-id="4.2" data-brand="azteca" onclick="openModal('4.2')">
+                  <div class="card-header"><span class="code">4.2</span><span class="badge-listo">Ficha lista</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/araceli.jpg" alt="QA" onerror="this.remove()">QA</div>
                     <div class="info">
                       <div class="nombre">Q. Araceli</div>
-                      <div class="puesto">Resp. Hematología</div>
+                      <div class="puesto">Resp. Hematología (Matriz)</div>
                     </div>
                   </div>
                 </div>
 
-                <div class="card brand-matriz" data-id="4.3" data-brand="matriz" onclick="openModal('4.3')">
+                <div class="card level-5 brand-azteca" data-id="4.3" data-brand="azteca" onclick="openModal('4.3')">
                   <div class="card-header"><span class="code">4.3</span><span class="badge-multi">Multi-rol</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/marypaz.jpg" alt="MP" onerror="this.remove()">MP</div>
                     <div class="info">
                       <div class="nombre">Q. Marypaz</div>
-                      <div class="puesto">Resp. Parasitología</div>
+                      <div class="puesto">Resp. Parasitología (Matriz)</div>
                     </div>
                   </div>
-                  <div class="card-extra">También Resp. Sanitario Teolocholco (3.3)</div>
                 </div>
 
-                <div class="card brand-matriz" data-id="4.4" data-brand="matriz" onclick="openModal('4.4')">
-                  <div class="card-header"><span class="code">4.4</span><span class="badge-brand">Matriz</span></div>
+                <div class="card level-5 brand-azteca" data-id="4.4" data-brand="azteca" onclick="openModal('4.4')">
+                  <div class="card-header"><span class="code">4.4</span><span class="badge-listo">Ficha lista</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/liliana.jpg" alt="QL" onerror="this.remove()">QL</div>
                     <div class="info">
                       <div class="nombre">Q. Liliana</div>
-                      <div class="puesto">Resp. Serología y Coagulación</div>
+                      <div class="puesto">Resp. Serología y Coagulación (Matriz)</div>
                     </div>
                   </div>
                 </div>
 
-                <div class="card brand-matriz" data-id="4.5" data-brand="matriz" onclick="openModal('4.5')">
+                <div class="card level-5 brand-azteca" data-id="4.5" data-brand="azteca" onclick="openModal('4.5')">
                   <div class="card-header"><span class="code">4.5</span><span class="badge-multi">Multi-rol</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/marypaz.jpg" alt="MP" onerror="this.remove()">MP</div>
                     <div class="info">
                       <div class="nombre">Q. Marypaz</div>
-                      <div class="puesto">Resp. Uroanálisis</div>
+                      <div class="puesto">Resp. Uroanálisis (Matriz)</div>
                     </div>
                   </div>
                 </div>
 
-                <div class="card brand-matriz" data-id="4.6" data-brand="matriz" onclick="openModal('4.6')">
-                  <div class="card-header"><span class="code">4.6</span><span class="badge-brand">Matriz</span></div>
+                <div class="card level-5 brand-azteca" data-id="4.6" data-brand="azteca" onclick="openModal('4.6')">
+                  <div class="card-header"><span class="code">4.6</span><span class="badge-listo">Ficha lista</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/braulio.jpg" alt="QB" onerror="this.remove()">QB</div>
                     <div class="info">
                       <div class="nombre">Q. Braulio</div>
-                      <div class="puesto">Químico de Proceso (Soporte)</div>
+                      <div class="puesto">Químico de Proceso (Soporte Matriz)</div>
                     </div>
                   </div>
                 </div>
 
-                <div class="card brand-matriz" data-id="5.1" data-brand="matriz" onclick="openModal('5.1')">
-                  <div class="card-header"><span class="code">5.1</span><span class="badge-brand">Logística</span></div>
+                <div class="card level-5 brand-central" data-id="5.1" data-brand="lideres" onclick="openModal('5.1')">
+                  <div class="card-header"><span class="code">5.1</span><span class="badge-listo">Ficha lista</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/rodrigo.jpg" alt="RO" onerror="this.remove()">RO</div>
                     <div class="info">
@@ -532,34 +778,63 @@
               </div>
             </li>
 
-            <!-- Rama Sucursales Azteca -->
+            <!-- NIVEL 3 -> NIVEL 4 -> NIVEL 5: AZTECA XIMENTLA (MATRIZ) Y OCOTLÁN -->
             <li>
-              <div class="card brand-azteca" data-id="2.1" data-brand="azteca" onclick="openModal('2.1')">
-                <div class="card-header"><span class="code">2.1</span><span class="badge-brand">Azteca</span></div>
+              <div class="card level-3" data-id="3.1" data-brand="sanitario" onclick="openModal('3.1')">
+                <div class="card-header">
+                  <span class="code">3.1 / 3.2</span>
+                  <span class="badge-lvl">Nivel 3 · Resp. Sanitario</span>
+                </div>
                 <div class="card-body">
-                  <div class="avatar"><img src="fotos/juli.jpg" alt="QJ" onerror="this.remove()">QJ</div>
+                  <div class="avatar"><img src="fotos/eduardo.jpg" alt="ER" onerror="this.remove()">ER</div>
                   <div class="info">
-                    <div class="nombre">Q. Juli</div>
-                    <div class="puesto">Admin. Azteca Ximentla</div>
+                    <div class="nombre">Q. Eduardo Reyes</div>
+                    <div class="puesto">Resp. Sanitario Azteca Ximentla y Ocotlán</div>
                   </div>
                 </div>
-                <div class="card-extra">Resp. Sanitario (3.1): Q. Eduardo Reyes</div>
               </div>
 
               <div class="vertical-stack">
-                <div class="card brand-azteca" data-id="2.1b" data-brand="azteca" onclick="openModal('2.1b')">
-                  <div class="card-header"><span class="code">2.1b</span><span class="badge-brand">Azteca</span></div>
-                  <div class="card-body">
-                    <div class="avatar"><img src="fotos/edith.jpg" alt="QE" onerror="this.remove()">QE</div>
-                    <div class="info">
-                      <div class="nombre">Q. Edith</div>
-                      <div class="puesto">Recepción Azteca Ximentla</div>
+                <!-- Nivel 4: Admin Sucursal Ximentla (Matriz) -->
+                <div>
+                  <div class="card level-4 brand-azteca" data-id="2.1" data-brand="azteca admin_sucursal" onclick="openModal('2.1')">
+                    <div class="card-header">
+                      <span class="code">2.1</span>
+                      <span class="badge-lvl">Nivel 4 · Matriz</span>
+                    </div>
+                    <div class="card-body">
+                      <div class="avatar"><img src="fotos/juli.jpg" alt="QJ" onerror="this.remove()">QJ</div>
+                      <div class="info">
+                        <div class="nombre">Q. Juli</div>
+                        <div class="puesto">Admin. Azteca Ximentla (Matriz)</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Nivel 5: Apoyo en Sucursal Ximentla -->
+                  <div class="sub-team-stack">
+                    <div class="card level-5 brand-azteca" data-id="2.1b" data-brand="azteca" onclick="openModal('2.1b')">
+                      <div class="card-header">
+                        <span class="code">2.1b</span>
+                        <span class="badge-matriz-tag">Matriz · Azteca</span>
+                      </div>
+                      <div class="card-body">
+                        <div class="avatar"><img src="fotos/edith.jpg" alt="QE" onerror="this.remove()">QE</div>
+                        <div class="info">
+                          <div class="nombre">Q. Edith</div>
+                          <div class="puesto">Recepción Azteca Ximentla</div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="card brand-azteca" data-id="2.2" data-brand="azteca" onclick="openModal('2.2')">
-                  <div class="card-header"><span class="code">2.2</span><span class="badge-brand">Azteca</span></div>
+                <!-- Nivel 4: Admin Sucursal Ocotlán -->
+                <div class="card level-4 brand-azteca" data-id="2.2" data-brand="azteca admin_sucursal" onclick="openModal('2.2')">
+                  <div class="card-header">
+                    <span class="code">2.2</span>
+                    <span class="badge-lvl">Nivel 4 · Admin. Suc.</span>
+                  </div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/eva.jpg" alt="QE" onerror="this.remove()">QE</div>
                     <div class="info">
@@ -567,11 +842,33 @@
                       <div class="puesto">Admin. Azteca Ocotlán</div>
                     </div>
                   </div>
-                  <div class="card-extra">Resp. Sanitario (3.2): Q. Eduardo Reyes</div>
                 </div>
+              </div>
+            </li>
 
-                <div class="card brand-azteca" data-id="2.3" data-brand="azteca" onclick="openModal('2.3')">
-                  <div class="card-header"><span class="code">2.3</span><span class="badge-brand">Azteca</span></div>
+            <!-- NIVEL 3 -> NIVEL 4: AZTECA TEOLOCHOLCO -->
+            <li>
+              <div class="card level-3" data-id="3.3" data-brand="sanitario" onclick="openModal('3.3')">
+                <div class="card-header">
+                  <span class="code">3.3</span>
+                  <span class="badge-lvl">Nivel 3 · Resp. Sanitario</span>
+                </div>
+                <div class="card-body">
+                  <div class="avatar"><img src="fotos/marypaz.jpg" alt="MP" onerror="this.remove()">MP</div>
+                  <div class="info">
+                    <div class="nombre">Q. Marypaz</div>
+                    <div class="puesto">Resp. Sanitario Azteca Teolocholco</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vertical-stack">
+                <!-- Nivel 4: Admin Sucursal Teolocholco -->
+                <div class="card level-4 brand-azteca" data-id="2.3" data-brand="azteca admin_sucursal" onclick="openModal('2.3')">
+                  <div class="card-header">
+                    <span class="code">2.3</span>
+                    <span class="badge-lvl">Nivel 4 · Admin. Suc.</span>
+                  </div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/francisco.jpg" alt="QF" onerror="this.remove()">QF</div>
                     <div class="info">
@@ -579,50 +876,76 @@
                       <div class="puesto">Admin. Azteca Teolocholco</div>
                     </div>
                   </div>
-                  <div class="card-extra">Resp. Sanitario (3.3): Q. María de la Paz</div>
+                  <div class="card-extra">Almacén General de Consumibles</div>
                 </div>
               </div>
             </li>
 
-            <!-- Rama Sucursales Quántica -->
+            <!-- NIVEL 3 -> NIVEL 4 -> NIVEL 5: QUÁNTICA ZACATELCO Y STO. TORIBIO -->
             <li>
-              <div class="card brand-quantica" data-id="2.4" data-brand="quantica" onclick="openModal('2.4')">
-                <div class="card-header"><span class="code">2.4</span><span class="badge-brand">Quántica</span></div>
+              <div class="card level-3" data-id="3.4" data-brand="sanitario" onclick="openModal('3.4')">
+                <div class="card-header">
+                  <span class="code">3.4 / 3.5</span>
+                  <span class="badge-lvl">Nivel 3 · Resp. Sanitario</span>
+                </div>
                 <div class="card-body">
-                  <div class="avatar"><img src="fotos/joselyn.jpg" alt="QJ" onerror="this.remove()">QJ</div>
+                  <div class="avatar"><img src="fotos/araceli.jpg" alt="QA" onerror="this.remove()">QA</div>
                   <div class="info">
-                    <div class="nombre">Q. Joselyn</div>
-                    <div class="puesto">Admin. Quántica Zacatelco</div>
+                    <div class="nombre">Q. Araceli</div>
+                    <div class="puesto">Resp. Sanitario Quántica Zacatelco y Sto. Toribio</div>
                   </div>
                 </div>
-                <div class="card-extra">Resp. Sanitario (3.4): Q. Araceli</div>
               </div>
 
               <div class="vertical-stack">
-                <div class="card brand-quantica" data-id="2.4b" data-brand="quantica" onclick="openModal('2.4b')">
-                  <div class="card-header"><span class="code">2.4b</span><span class="badge-brand">Quántica</span></div>
-                  <div class="card-body">
-                    <div class="avatar"><img src="fotos/paty.jpg" alt="QP" onerror="this.remove()">QP</div>
-                    <div class="info">
-                      <div class="nombre">Q. Paty</div>
-                      <div class="puesto">Químico de Proceso (Zacatelco)</div>
+                <!-- Nivel 4: Admin Sucursal Quántica Zacatelco -->
+                <div>
+                  <div class="card level-4 brand-quantica" data-id="2.4" data-brand="quantica admin_sucursal" onclick="openModal('2.4')">
+                    <div class="card-header">
+                      <span class="code">2.4</span>
+                      <span class="badge-lvl">Nivel 4 · Admin. Suc.</span>
+                    </div>
+                    <div class="card-body">
+                      <div class="avatar"><img src="fotos/joselyn.jpg" alt="QJ" onerror="this.remove()">QJ</div>
+                      <div class="info">
+                        <div class="nombre">Q. Joselyn</div>
+                        <div class="puesto">Admin. Quántica Zacatelco</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Nivel 5: Apoyo en Quántica Zacatelco -->
+                  <div class="sub-team-stack">
+                    <div class="card level-5 brand-quantica" data-id="2.4b" data-brand="quantica" onclick="openModal('2.4b')">
+                      <div class="card-header"><span class="code">2.4b</span><span class="badge-brand">Quántica</span></div>
+                      <div class="card-body">
+                        <div class="avatar"><img src="fotos/paty.jpg" alt="QP" onerror="this.remove()">QP</div>
+                        <div class="info">
+                          <div class="nombre">Q. Paty</div>
+                          <div class="puesto">Químico de Proceso (Zacatelco)</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="card level-5 brand-quantica" data-id="2.4c" data-brand="quantica" onclick="openModal('2.4c')">
+                      <div class="card-header"><span class="code">2.4c</span><span class="badge-brand">Quántica</span></div>
+                      <div class="card-body">
+                        <div class="avatar"><img src="fotos/wendy.jpg" alt="WE" onerror="this.remove()">WE</div>
+                        <div class="info">
+                          <div class="nombre">Wendy</div>
+                          <div class="puesto">Aux. Toma de Muestras (Sábados)</div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="card brand-quantica" data-id="2.4c" data-brand="quantica" onclick="openModal('2.4c')">
-                  <div class="card-header"><span class="code">2.4c</span><span class="badge-brand">Quántica</span></div>
-                  <div class="card-body">
-                    <div class="avatar"><img src="fotos/wendy.jpg" alt="WE" onerror="this.remove()">WE</div>
-                    <div class="info">
-                      <div class="nombre">Wendy</div>
-                      <div class="puesto">Aux. Toma de Muestras (Sábados)</div>
-                    </div>
+                <!-- Nivel 4: Admin Sucursal Quántica Sto. Toribio -->
+                <div class="card level-4 brand-quantica" data-id="2.5" data-brand="quantica admin_sucursal" onclick="openModal('2.5')">
+                  <div class="card-header">
+                    <span class="code">2.5</span>
+                    <span class="badge-lvl">Nivel 4 · Admin. Suc.</span>
                   </div>
-                </div>
-
-                <div class="card brand-quantica" data-id="2.5" data-brand="quantica" onclick="openModal('2.5')">
-                  <div class="card-header"><span class="code">2.5</span><span class="badge-brand">Quántica</span></div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/jesica.jpg" alt="QJ" onerror="this.remove()">QJ</div>
                     <div class="info">
@@ -630,28 +953,65 @@
                       <div class="puesto">Admin. Quántica Sto. Toribio</div>
                     </div>
                   </div>
-                  <div class="card-extra">Resp. Sanitario (3.5): Q. Araceli</div>
                 </div>
               </div>
             </li>
 
-            <!-- Rama Sucursales Mexíca -->
+            <!-- NIVEL 3 -> NIVEL 4 -> NIVEL 5: MEXÍCA CHIGNAHUAPAN Y TETELA -->
             <li>
-              <div class="card brand-mexica" data-id="2.6" data-brand="mexica" onclick="openModal('2.6')">
-                <div class="card-header"><span class="code">2.6</span><span class="badge-brand">Mexíca</span></div>
+              <div class="card level-3" data-id="3.6" data-brand="sanitario" onclick="openModal('3.6')">
+                <div class="card-header">
+                  <span class="code">3.6 / 3.7</span>
+                  <span class="badge-lvl">Nivel 3 · Resp. Sanitario</span>
+                </div>
                 <div class="card-body">
-                  <div class="avatar"><img src="fotos/valentina.jpg" alt="EV" onerror="this.remove()">EV</div>
+                  <div class="avatar"><img src="fotos/wendolyne.jpg" alt="QW" onerror="this.remove()">QW</div>
                   <div class="info">
-                    <div class="nombre">Enf. Valentina</div>
-                    <div class="puesto">Admin. Mexíca Chignahuapan</div>
+                    <div class="nombre">Q. Wendolyne</div>
+                    <div class="puesto">Resp. Sanitario Mexíca Chignahuapan y Tetela</div>
                   </div>
                 </div>
-                <div class="card-extra">Resp. Sanitario (3.6): Q. Wendolyne</div>
               </div>
 
               <div class="vertical-stack">
-                <div class="card brand-mexica" data-id="2.7" data-brand="mexica" onclick="openModal('2.7')">
-                  <div class="card-header"><span class="code">2.7</span><span class="badge-brand">Mexíca</span></div>
+                <!-- Nivel 4: Admin Sucursal Mexíca Chignahuapan -->
+                <div>
+                  <div class="card level-4 brand-mexica" data-id="2.6" data-brand="mexica admin_sucursal" onclick="openModal('2.6')">
+                    <div class="card-header">
+                      <span class="code">2.6</span>
+                      <span class="badge-lvl">Nivel 4 · Admin. Suc.</span>
+                    </div>
+                    <div class="card-body">
+                      <div class="avatar"><img src="fotos/valentina.jpg" alt="EV" onerror="this.remove()">EV</div>
+                      <div class="info">
+                        <div class="nombre">Enf. Valentina</div>
+                        <div class="puesto">Admin. Mexíca Chignahuapan</div>
+                      </div>
+                    </div>
+                    <div class="card-extra">Sucursal con Área de Proceso local</div>
+                  </div>
+
+                  <!-- Nivel 5: Químico de Proceso Chignahuapan -->
+                  <div class="sub-team-stack">
+                    <div class="card level-5 brand-mexica" data-id="2.6b" data-brand="mexica" onclick="openModal('2.6b')">
+                      <div class="card-header"><span class="code">2.6b</span><span class="badge-listo">Mexíca · Lista</span></div>
+                      <div class="card-body">
+                        <div class="avatar"><img src="fotos/luisantonio.jpg" alt="LA" onerror="this.remove()">LA</div>
+                        <div class="info">
+                          <div class="nombre">Q. Luis Antonio</div>
+                          <div class="puesto">Químico de Proceso (Chignahuapan)</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nivel 4: Admin Sucursal Mexíca Tetela -->
+                <div class="card level-4 brand-mexica" data-id="2.7" data-brand="mexica admin_sucursal" onclick="openModal('2.7')">
+                  <div class="card-header">
+                    <span class="code">2.7</span>
+                    <span class="badge-lvl">Nivel 4 · Admin. Suc.</span>
+                  </div>
                   <div class="card-body">
                     <div class="avatar"><img src="fotos/amairani.jpg" alt="EA" onerror="this.remove()">EA</div>
                     <div class="info">
@@ -659,17 +1019,16 @@
                       <div class="puesto">Admin. Mexíca Tetela</div>
                     </div>
                   </div>
-                  <div class="card-extra">Resp. Sanitario (3.7): Q. Wendolyne</div>
                 </div>
               </div>
             </li>
 
-            <!-- Rama 1.5 Vacante -->
+            <!-- NIVEL 2: 1.5 Comunicación y TI -->
             <li>
-              <div class="card vacante" data-id="1.5" data-brand="matriz" onclick="openModal('1.5')">
+              <div class="card level-2 vacante" data-id="1.5" data-brand="lideres" onclick="openModal('1.5')">
                 <div class="card-header">
                   <span class="code">1.5</span>
-                  <span class="badge-vacante">Pendiente</span>
+                  <span class="badge-vacante">Nivel 2 · Pendiente</span>
                 </div>
                 <div class="card-body">
                   <div class="avatar">?</div>
@@ -696,18 +1055,17 @@
   </div>
 
   <script>
-    // Catálogo de puestos listo para rellenar con las respuestas del Google Form
     const puestosData = {
       "1.1": {
         codigo: "1.1",
         puesto: "Director General",
-        colaborador: "Q. Eduardo Reyes Masías",
+        colaborador: "Q. Eduardo Reyes Masías (Dueño)",
         iniciales: "ER",
         foto: "fotos/eduardo.jpg",
-        reportaA: "Consejo de Propietarios",
+        reportaA: "Propiedad / Dirección General",
         multiRol: [
           "1.1 Director General",
-          "3.1 Responsable Sanitario - Azteca Santa Ana, Ximentla",
+          "3.1 Responsable Sanitario - Azteca Santa Ana, Ximentla (Matriz)",
           "3.2 Responsable Sanitario - Azteca Santa Ana, Ocotlán"
         ],
         objetivo: "",
@@ -717,7 +1075,7 @@
       },
       "1.2": {
         codigo: "1.2",
-        puesto: "Jefe de Finanzas y Contabilidad",
+        puesto: "Coordinación de Finanzas y Contabilidad",
         colaborador: "C.P. Oscar",
         iniciales: "CO",
         foto: "fotos/oscar.jpg",
@@ -730,7 +1088,7 @@
       "1.3": {
         codigo: "1.3",
         puesto: "Jefe Comercial y Visitas Médicas",
-        colaborador: "Q. Wendolyne",
+        colaborador: "Q. Wendolyne Sarmiento Romero",
         iniciales: "QW",
         foto: "fotos/wendolyne.jpg",
         reportaA: "1.1 Dirección General",
@@ -747,20 +1105,35 @@
       "1.4": {
         codigo: "1.4",
         puesto: "Jefe de Proceso, Verificación y Control de Calidad",
-        colaborador: "Q. Araceli",
+        colaborador: "Q. Araceli Velázquez Xochihua",
         iniciales: "QA",
         foto: "fotos/araceli.jpg",
         reportaA: "1.1 Dirección General",
         multiRol: [
           "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-          "3.4 Responsable Sanitario - Quántica Zacatelco",
+          "3.4 Responsable Sanitario - Quántica Zacatelco (Ficha aprobada)",
           "3.5 Responsable Sanitario - Quántica Santo Toribio",
-          "4.2 Responsable de Hematología (Matriz)"
+          "4.2 Responsable de Hematología (Matriz Ximentla)"
         ],
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        objetivo: "Supervisar y asegurar que los procesos del laboratorio cumplan con las normas internas y de calidad establecidas.",
+        diarias: [
+          "Coordinar el proceso de toma y análisis de muestras.",
+          "Revisar que el personal llene correctamente sus bitácoras.",
+          "Supervisar el mantenimiento diario de los equipos.",
+          "Revisar el procesamiento de muestras de control externo."
+        ],
+        semanales: [
+          "Actualizar los manuales del laboratorio cada año o cuando haya cambios (conforme a la NOM-007).",
+          "Coordinar y verificar el mantenimiento preventivo de los equipos.",
+          "Supervisar el uso de uniforme, la limpieza de áreas y el manejo correcto de RPBI.",
+          "Hacer el pedido mensual de reactivos según inventario y distribuirlos a las sucursales."
+        ],
+        kpis: [
+          { indicador: "Control de calidad externo", meta: "100% de reportes enviados a tiempo y aprobados dentro de rango", frecuencia: "Mensual" },
+          { indicador: "Revisión de bitácoras y control interno", meta: "100% de bitácoras revisadas y firmadas", frecuencia: "Semanal" },
+          { indicador: "Abasto y surtido de reactivos", meta: "0 desabastos; pedidos y entregas a sucursales según inventario", frecuencia: "Mensual" },
+          { indicador: "Cumplimiento de normas (NOM-007, limpieza, RPBI)", meta: "100% de cumplimiento en revisiones internas y manuales actualizados", frecuencia: "Mensual / Anual" }
+        ]
       },
       "1.5": {
         codigo: "1.5",
@@ -776,63 +1149,111 @@
       },
       "2.1": {
         codigo: "2.1",
-        puesto: "Administrador de Sucursal - Azteca Santa Ana, Ximentla",
-        colaborador: "Q. Juli",
+        puesto: "Administrador de Sucursal - Azteca Santa Ana, Ximentla (Matriz)",
+        colaborador: "Q. Juliana Flores Lira (Q. Juli)",
         iniciales: "QJ",
         foto: "fotos/juli.jpg",
-        reportaA: "",
-        multiRol: [
-          "2.1 Administración de Sucursal Azteca Ximentla",
-          "3.1 Responsable Sanitario de Sucursal: Q. Eduardo Reyes Masías"
+        reportaA: "1.1 Dirección General / 3.1 Resp. Sanitario (Q. Eduardo Reyes)",
+        objetivo: "Coordinar la operación diaria de la sucursal Matriz en atención, entrega de resultados, abasto de material, compras y comunicación con otras sucursales.",
+        diarias: [
+          "Registrar y dar seguimiento a estudios pendientes (los que no salen el mismo día, externos, envíos y maquila).",
+          "Realizar el corte de caja diario (ingresos y gastos) y supervisar la limpieza de la sucursal.",
+          "Autorizar compras menores de la sucursal.",
+          "Atender cotizaciones y mensajes por WhatsApp, y entregar resultados a pacientes."
         ],
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        semanales: [
+          "Revisar la bitácora física (caducidades, lotes) y verificar que esté completo el material de toma de muestras.",
+          "Teñir Papanicolaous una vez por semana.",
+          "Llevar el registro de envíos de maquila y estudios externos.",
+          "Hacer pedidos grandes a proveedores (vasos, tubos y reactivos que no pide Dirección General o Q. Araceli)."
+        ],
+        kpis: [
+          { indicador: "Orden y abasto en toma de muestras", meta: "100% del material completo y área limpia", frecuencia: "Diario" },
+          { indicador: "Control de inventario y caducidades", meta: "0 desabastos de insumos (jeringas, tubos, etc.) y bitácora al día", frecuencia: "Quincenal" },
+          { indicador: "Seguimiento a estudios externos y maquila", meta: "100% de resultados externos rastreados y notificados en tiempo", frecuencia: "Semanal" },
+          { indicador: "Compras con proveedores", meta: "Cotización con al menos 2–3 proveedores antes de comprar", frecuencia: "Quincenal" }
+        ]
       },
       "2.1b": {
         codigo: "2.1b",
-        puesto: "Recepción de Sucursal - Azteca Santa Ana, Ximentla",
-        colaborador: "Q. Edith",
+        puesto: "Recepción de Sucursal - Azteca Santa Ana, Ximentla (Matriz)",
+        colaborador: "Q. Edith Nava Netzahual",
         iniciales: "QE",
         foto: "fotos/edith.jpg",
-        reportaA: "2.1 Administrador de Sucursal (Q. Juli)",
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        reportaA: "2.1 Admin. Sucursal Matriz (Q. Juli) / 1.1 Dirección General",
+        objetivo: "Brindar atención al paciente en recepción, dar indicaciones para toma de muestra y entregar resultados.",
+        diarias: [
+          "Registrar pacientes en bitácora (libreta) y darlos de alta en XLAB (hora, estudio, % descuentos, costo, edad, nombre).",
+          "Capturar y entregar resultados (incluyendo estudios del mismo día).",
+          "Resolver dudas de los pacientes, cotizar estudios y dar indicaciones para la toma de muestra.",
+          "Realizar la limpieza diaria (recepción y calle) y mantener ordenadas las zonas de toma de muestra.",
+          "Entregar el registro de pacientes en libreta a Q. Juli para el corte de caja (entradas y salidas, nombre del paciente, estudios realizados, etc.).",
+          "Contestar llamadas y mensajes de WhatsApp, y avisar en el grupo interno sobre solicitudes de tomas en ruta o con médicos."
+        ],
+        semanales: [
+          "Realizar limpieza profunda una vez por semana en recepción y áreas de toma de muestra."
+        ],
+        kpis: [
+          { indicador: "Registro de pacientes en XLAB y libreta", meta: "Que cuadre el número de pacientes y montos entre XLAB y la libreta para el corte de caja", frecuencia: "Diario" },
+          { indicador: "Entrega de resultados y atención a pacientes", meta: "Resultados del día entregados a tiempo y cotizaciones respondidas", frecuencia: "Diario" },
+          { indicador: "Atención a llamadas, WhatsApp y tomas en ruta", meta: "Solicitudes canalizadas al grupo interno al momento", frecuencia: "Diario" },
+          { indicador: "Limpieza y orden de recepción y toma de muestras", meta: "Cumplimiento de rutina diaria y limpieza profunda semanal", frecuencia: "Diario / Semanal" }
+        ]
       },
       "2.2": {
         codigo: "2.2",
         puesto: "Administrador de Sucursal - Azteca Santa Ana, Ocotlán",
-        colaborador: "Q. Eva",
+        colaborador: "Eva Marina Camacho Gutiérrez (Q. Eva)",
         iniciales: "QE",
         foto: "fotos/eva.jpg",
-        reportaA: "",
-        multiRol: [
-          "2.2 Administración de Sucursal Azteca Ocotlán",
-          "3.2 Responsable Sanitario de Sucursal: Q. Eduardo Reyes Masías"
+        reportaA: "1.1 Dirección General / 3.2 Resp. Sanitario (Q. Eduardo Reyes)",
+        objetivo: "Realizar recepción de pacientes, toma de muestras, cobro y papelería.",
+        diarias: [
+          "Apertura y cierre de sucursal, y aseo diario.",
+          "Atención y recepción de pacientes, registro, cobro y corte de caja diario.",
+          "Toma, recolección y coordinación de entrega de muestras a Matriz y envíos externos.",
+          "Captura, firma y entrega de resultados.",
+          "Llenado de controles y bitácoras, y archivo de papelería."
         ],
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        semanales: [
+          "Inventario de insumos, solicitud de material a Matriz y actualización de bitácoras.",
+          "Reporte de pacientes por médico."
+        ],
+        kpis: [
+          { indicador: "Tiempo de entrega de resultados", meta: "Entregar resultados de estudios del día en un lapso de 3 a 4 horas", frecuencia: "Diario" },
+          { indicador: "Control operativo diario (corte de caja y bitácoras)", meta: "Corte cuadrado y bitácoras llenadas al día", frecuencia: "Diario" },
+          { indicador: "Envío y aviso de muestras (Matriz y maquila externa)", meta: "Aviso oportuno en grupo interno y entrega de muestras etiquetadas con orden y pago de envíos", frecuencia: "Diario" },
+          { indicador: "Solicitud de material e insumos a Matriz", meta: "Pedidos solicitados con anticipación conforme a inventario para evitar desabastos", frecuencia: "Semanal / Quincenal" },
+          { indicador: "Reporte de pacientes por médico", meta: "Envío puntual del reporte semanal", frecuencia: "Semanal" }
+        ]
       },
       "2.3": {
         codigo: "2.3",
         puesto: "Administrador de Sucursal - Azteca San Luis Teolocholco",
-        colaborador: "Q. Francisco",
+        colaborador: "T.L.C. Francisco Ahuatzi Tizapán (Q. Francisco)",
         iniciales: "QF",
         foto: "fotos/francisco.jpg",
-        reportaA: "",
+        reportaA: "1.1 Dirección General / 3.3 Resp. Sanitario (Q. Marypaz)",
         multiRol: [
           "2.3 Administración de Sucursal Azteca Teolocholco",
-          "3.3 Responsable Sanitario de Sucursal: Q. María de la Paz"
+          "Gestión de Almacén General de Consumibles"
         ],
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        objetivo: "Brindar atención con calidad, administrar la operación de la sucursal y gestionar el almacén general de consumibles (tubos, vasos, limpieza y artículos no perecederos) para abastecer a las sucursales.",
+        diarias: [
+          "Atención al paciente y administración de la sucursal.",
+          "Entrega de resultados.",
+          "Limpieza del laboratorio y control de bitácoras."
+        ],
+        semanales: [
+          "Control de bitácoras y almacenamiento de RPBI.",
+          "Control de inventario del almacén general (consumibles, tubos, vasos e insumos de limpieza) y preparación de pedidos para abastecer a las demás sucursales."
+        ],
+        kpis: [
+          { indicador: "Entrega de resultados puntuales", meta: "Resultados entregados el mismo día conforme al horario comprometido con el paciente", frecuencia: "Diario" },
+          { indicador: "Reporte administrativo y corte diario", meta: "Corte de caja cuadrado y reporte de estudios diarios entregado al cierre", frecuencia: "Diario" },
+          { indicador: "Control de almacén y abasto de consumibles a sucursales", meta: "Inventario al día de tubos, vasos e insumos de limpieza; surtido completo de pedidos a sucursales y solicitud de resurtido antes de agotarse", frecuencia: "Quincenal / Mensual" },
+          { indicador: "Control de bitácoras y manejo de RPBI", meta: "Bitácoras llenadas al día y almacenamiento correcto de RPBI conforme a norma", frecuencia: "Semanal / Mensual" }
+        ]
       },
       "2.4": {
         codigo: "2.4",
@@ -840,11 +1261,7 @@
         colaborador: "Q. Joselyn",
         iniciales: "QJ",
         foto: "fotos/joselyn.jpg",
-        reportaA: "",
-        multiRol: [
-          "2.4 Administración de Sucursal Quántica Zacatelco",
-          "3.4 Responsable Sanitario de Sucursal: Q. Araceli"
-        ],
+        reportaA: "3.4 Resp. Sanitario Quántica Zacatelco (Q. Araceli) / 1.1 Dirección General",
         objetivo: "",
         diarias: [],
         semanales: [],
@@ -856,7 +1273,7 @@
         colaborador: "Q. Paty",
         iniciales: "QP",
         foto: "fotos/paty.jpg",
-        reportaA: "2.4 Admin. Sucursal Quántica Zacatelco (Q. Joselyn) / 1.4 Jefe de Proceso y Calidad (Q. Araceli)",
+        reportaA: "2.4 Admin. Sucursal Quántica Zacatelco (Q. Joselyn) / 1.4 Jefe de Proceso",
         objetivo: "",
         diarias: [],
         semanales: [],
@@ -868,7 +1285,7 @@
         colaborador: "Wendy",
         iniciales: "WE",
         foto: "fotos/wendy.jpg",
-        reportaA: "2.4 Administrador de Sucursal Quántica Zacatelco (Q. Joselyn)",
+        reportaA: "2.4 Admin. Sucursal Quántica Zacatelco (Q. Joselyn)",
         objetivo: "",
         diarias: [],
         semanales: [],
@@ -880,11 +1297,7 @@
         colaborador: "Q. Jesica",
         iniciales: "QJ",
         foto: "fotos/jesica.jpg",
-        reportaA: "",
-        multiRol: [
-          "2.5 Administración de Sucursal Quántica Santo Toribio",
-          "3.5 Responsable Sanitario de Sucursal: Q. Araceli"
-        ],
+        reportaA: "3.5 Resp. Sanitario Quántica Sto. Toribio (Q. Araceli) / 1.1 Dirección General",
         objetivo: "",
         diarias: [],
         semanales: [],
@@ -893,18 +1306,53 @@
       "2.6": {
         codigo: "2.6",
         puesto: "Administrador de Sucursal - Mexíca Chignahuapan",
-        colaborador: "Enf. Valentina",
+        colaborador: "L.E. Valentina Medina Fernández (Enf. Valentina)",
         iniciales: "EV",
         foto: "fotos/valentina.jpg",
-        reportaA: "",
+        reportaA: "1.1 Director General / 3.6 Resp. Sanitario Mexíca Chignahuapan (Q. Wendolyne)",
         multiRol: [
-          "2.6 Administración de Sucursal Mexíca Chignahuapan",
-          "3.6 Responsable Sanitario de Sucursal: Q. Wendolyne"
+          "2.6 Administración de Sucursal Mexíca Chignahuapan (Sucursal con área de proceso)",
+          "Coordinación técnica: 1.4 Jefe de Proceso y Calidad (Q. Araceli)"
         ],
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        objetivo: "Atender a los pacientes en recepción, tomar muestras, capturar y entregar resultados a tiempo, mantener limpia la sucursal y controlar el material.",
+        diarias: [
+          "Abrir la sucursal y hacer la limpieza general.",
+          "Recibir pacientes, tomar muestras, capturar y entregar resultados a tiempo.",
+          "Realizar el corte de caja diario y pedir material o equipo cuando se necesite."
+        ],
+        semanales: [
+          "Revisar el inventario y hacer el pedido de material.",
+          "Llenar bitácoras al día y entregar RPBI conforme a norma."
+        ],
+        kpis: [
+          { indicador: "Tiempo de entrega de resultados", meta: "Estudios normales en máximo 3 horas; urgencias en menos de 2 horas (desde 30 min según estudio)", frecuencia: "Diario" },
+          { indicador: "Corte de caja diario", meta: "Reporte de cuentas cuadrado y entregado al cierre del día", frecuencia: "Diario" },
+          { indicador: "Control de inventario, bitácoras y RPBI", meta: "Bitácoras llenadas al día, pedidos hechos a tiempo y entrega puntual de RPBI", frecuencia: "Semanal / Mensual" },
+          { indicador: "Limpieza y atención al paciente", meta: "Sucursal limpia desde la apertura y atención amable que mantenga el regreso de pacientes", frecuencia: "Diario" }
+        ]
+      },
+      "2.6b": {
+        codigo: "2.6b",
+        puesto: "Químico de Proceso - Mexíca Chignahuapan",
+        colaborador: "QFB. Luis Antonio Ramírez Cortés",
+        iniciales: "LA",
+        foto: "fotos/luisantonio.jpg",
+        reportaA: "2.6 Admin. Sucursal Mexíca Chignahuapan (Enf. Valentina) / 1.4 Jefe de Proceso y Calidad (Q. Araceli)",
+        objetivo: "Procesar las muestras con calidad y entregar resultados confiables para apoyar el diagnóstico médico y atender bien a los pacientes.",
+        diarias: [
+          "Correr el control de calidad interno antes de procesar muestras.",
+          "Procesar muestras, revisar resultados anormales y verificar frotis en hematología.",
+          "Realizar la limpieza y mantenimiento diario de los equipos."
+        ],
+        semanales: [
+          "Realizar limpieza general del área y mantenimiento semanal de los equipos."
+        ],
+        kpis: [
+          { indicador: "Tiempo de entrega de resultados", meta: "Resultados entregados en menos de 2 horas", frecuencia: "Diario" },
+          { indicador: "Control de calidad interno", meta: "100% de controles corridos y aprobados antes de validar", frecuencia: "Diario / Semanal" },
+          { indicador: "Revisión de frotis y resultados anormales", meta: "Verificación al microscopio de toda biometría con valores alterados", frecuencia: "Diario" },
+          { indicador: "Limpieza y mantenimiento de equipos", meta: "Rutina diaria y semanal ejecutada y anotada en bitácora", frecuencia: "Diario / Semanal" }
+        ]
       },
       "2.7": {
         codigo: "2.7",
@@ -912,10 +1360,77 @@
         colaborador: "Enf. Amairani",
         iniciales: "EA",
         foto: "fotos/amairani.jpg",
-        reportaA: "",
+        reportaA: "3.7 Resp. Sanitario Mexíca Tetela (Q. Wendolyne) / 1.1 Dirección General",
+        objetivo: "",
+        diarias: [],
+        semanales: [],
+        kpis: []
+      },
+      "3.1": {
+        codigo: "3.1 / 3.2",
+        puesto: "Responsable Sanitario - Azteca Santa Ana, Ximentla y Ocotlán",
+        colaborador: "Q. Eduardo Reyes Masías",
+        iniciales: "ER",
+        foto: "fotos/eduardo.jpg",
+        reportaA: "COFEPRIS / Dirección General",
         multiRol: [
-          "2.7 Administración de Sucursal Mexíca Tetela",
-          "3.7 Responsable Sanitario de Sucursal: Q. Wendolyne"
+          "3.1 Responsable Sanitario - Azteca Santa Ana, Ximentla (Matriz)",
+          "3.2 Responsable Sanitario - Azteca Santa Ana, Ocotlán"
+        ],
+        objetivo: "",
+        diarias: [],
+        semanales: [],
+        kpis: []
+      },
+      "3.3": {
+        codigo: "3.3",
+        puesto: "Responsable Sanitario - Azteca San Luis Teolocholco",
+        colaborador: "Q. María de la Paz Báez Toquiantzi (Q. Marypaz)",
+        iniciales: "MP",
+        foto: "fotos/marypaz.jpg",
+        reportaA: "COFEPRIS / Dirección General",
+        objetivo: "",
+        diarias: [],
+        semanales: [],
+        kpis: []
+      },
+      "3.4": {
+        codigo: "3.4 / 3.5",
+        puesto: "Responsable Sanitario - Quántica Zacatelco y Santo Toribio",
+        colaborador: "Q. Araceli Velázquez Xochihua",
+        iniciales: "QA",
+        foto: "fotos/araceli.jpg",
+        reportaA: "COFEPRIS / Dirección General",
+        multiRol: [
+          "3.4 Responsable Sanitario - Quántica Zacatelco (Ficha aprobada)",
+          "3.5 Responsable Sanitario - Quántica Santo Toribio"
+        ],
+        objetivo: "Fungir como responsable de verificación sanitaria: actualización de manuales, validación de bitácoras y reporte de SUIVE.",
+        diarias: [
+          "Cobertura periódica y bajo demanda (sin actividades presenciales diarias)."
+        ],
+        semanales: [
+          "Visita semanal al laboratorio y revisión de bitácoras.",
+          "Atención a errores y seguimiento de quejas.",
+          "Atención en inspecciones sanitarias (COFEPRIS)."
+        ],
+        kpis: [
+          { indicador: "Visita de supervisión y revisión de bitácoras", meta: "Bitácoras y registros de proceso revisados y firmados en sucursal", frecuencia: "Semanal" },
+          { indicador: "Reporte epidemiológico (SUIVE)", meta: "Envío puntual del reporte semanal sin retrasos", frecuencia: "Semanal" },
+          { indicador: "Seguimiento a errores, quejas y asesoría técnica", meta: "Incidencias documentadas en formato de seguimiento y soporte técnico brindado", frecuencia: "Por evento" },
+          { indicador: "Cumplimiento normativo e inspecciones (NOM-007)", meta: "Manuales y registros vigentes, y atención presencial ante visitas de COFEPRIS", frecuencia: "Anual / Por evento" }
+        ]
+      },
+      "3.6": {
+        codigo: "3.6 / 3.7",
+        puesto: "Responsable Sanitario - Mexíca Chignahuapan y Tetela",
+        colaborador: "Q. Wendolyne Sarmiento Romero",
+        iniciales: "QW",
+        foto: "fotos/wendolyne.jpg",
+        reportaA: "COFEPRIS / Dirección General",
+        multiRol: [
+          "3.6 Responsable Sanitario - Mexíca Chignahuapan",
+          "3.7 Responsable Sanitario - Mexíca Tetela"
         ],
         objetivo: "",
         diarias: [],
@@ -924,46 +1439,66 @@
       },
       "4.1": {
         codigo: "4.1",
-        puesto: "Responsable de Química Clínica (Matriz)",
-        colaborador: "Q. Zuleyma",
+        puesto: "Responsable de Química Clínica (Matriz Ximentla)",
+        colaborador: "Zuleyma Texis Hernández (Q. Zuleyma)",
         iniciales: "QZ",
         foto: "fotos/zuleyma.jpg",
-        reportaA: "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        reportaA: "1.1 Director General / 1.4 Jefe de Proceso y Calidad (Q. Araceli)",
+        objetivo: "Entregar resultados confiables para los pacientes, basados en llevar un buen control de calidad interno y externo.",
+        diarias: [
+          "Pasar control interno de calidad.",
+          "Revisión, validación y firma de resultados.",
+          "Apoyo en proceso en otras áreas (EGO, Serología y Química Clínica).",
+          "Limpieza del área y resguardo de muestras."
+        ],
+        semanales: [
+          "Tomas de muestra en sucursal (apoyo secundario, no a domicilio).",
+          "Solicitar reactivos a Q. Araceli para realizar pedido.",
+          "Capacitación (y apoyo en actividades internas del equipo)."
+        ],
+        kpis: [
+          { indicador: "Control de calidad interno y calibración", meta: "Resultados dentro de carta control (gráfica mensual) y calibración oportuna ante desviaciones", frecuencia: "Diario" },
+          { indicador: "Control de calidad externo (PREVECAL)", meta: "Reporte mensual enviado en plataforma (química de 30 elementos) dentro de parámetro", frecuencia: "Mensual" },
+          { indicador: "Validación y entrega oportuna de resultados", meta: "Resultados revisados, validados y firmados en tiempo sin errores", frecuencia: "Diario" },
+          { indicador: "Resguardo de muestras y solicitud de reactivos", meta: "Tubos fechados y resguardados máximo 8 días en refrigeración; solicitud oportuna de reactivos", frecuencia: "Diario / Mensual" }
+        ]
       },
       "4.2": {
         codigo: "4.2",
-        puesto: "Responsable de Hematología (Matriz)",
-        colaborador: "Q. Araceli",
+        puesto: "Responsable de Hematología (Matriz Ximentla)",
+        colaborador: "Q. Araceli Velázquez Xochihua",
         iniciales: "QA",
         foto: "fotos/araceli.jpg",
-        reportaA: "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-        multiRol: [
-          "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-          "3.4 Responsable Sanitario - Quántica Zacatelco",
-          "3.5 Responsable Sanitario - Quántica Santo Toribio",
-          "4.2 Responsable de Hematología (Matriz)"
+        reportaA: "1.1 Director General / 1.4 Jefe de Proceso",
+        objetivo: "Vigilar que se procesen las muestras y se entreguen a tiempo, llevando control de calidad interno diario, externo semanal y su registro.",
+        diarias: [
+          "Procesar control de calidad interno.",
+          "Procesamiento de muestras de biometrías hemáticas y revisión de frotis.",
+          "Verificación y validación de resultados."
         ],
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        semanales: [
+          "Mantenimiento del equipo.",
+          "Inventario mensual de reactivos del área."
+        ],
+        kpis: [
+          { indicador: "Control de calidad interno y verificación clínica", meta: "Control dentro de rango y rastreo de historial del paciente ante valores alterados", frecuencia: "Diario" },
+          { indicador: "Tiempo de entrega de resultados", meta: "Matriz Azteca máximo 11:00 a.m.; Ocotlán y San Luis máximo 2:00 p.m.", frecuencia: "Diario" },
+          { indicador: "Mantenimiento preventivo de equipos", meta: "Ejecución y registro conforme al manual del equipo", frecuencia: "Diario / Semanal / Mensual" },
+          { indicador: "Control de inventario de reactivos", meta: "Existencias completas para el mes sin desabastos", frecuencia: "Mensual" }
+        ]
       },
       "4.3": {
         codigo: "4.3",
-        puesto: "Responsable de Parasitología (Matriz)",
-        colaborador: "Q. María de la Paz (Q. Marypaz)",
+        puesto: "Responsable de Parasitología (Matriz Ximentla)",
+        colaborador: "Q. María de la Paz Báez Toquiantzi (Q. Marypaz)",
         iniciales: "MP",
         foto: "fotos/marypaz.jpg",
-        reportaA: "1.4 Jefe de Proceso, Verificación y Control de Calidad",
+        reportaA: "1.4 Jefe de Proceso y Calidad (Q. Araceli)",
         multiRol: [
-          "3.3 Responsable Sanitario - Azteca San Luis Teolocholco",
-          "4.3 Responsable de Parasitología (Matriz)",
-          "4.5 Responsable de Uroanálisis (Matriz)",
-          "5.3 Prospección de Alianzas (con Mtro. Hugo)"
+          "3.3 Responsable Sanitario - Azteca Teolocholco",
+          "4.3 Responsable de Parasitología (Matriz Ximentla)",
+          "4.5 Responsable de Uroanálisis (Matriz Ximentla)",
+          "5.3b Prospección de Alianzas y Soporte Técnico (Ficha aprobada)"
         ],
         objetivo: "",
         diarias: [],
@@ -972,29 +1507,37 @@
       },
       "4.4": {
         codigo: "4.4",
-        puesto: "Responsable de Serología y Coagulación (Matriz)",
-        colaborador: "Q. Liliana",
+        puesto: "Responsable de Serología y Coagulación (Matriz Ximentla)",
+        colaborador: "María Liliana Nava Netzahual (Q. Liliana)",
         iniciales: "QL",
         foto: "fotos/liliana.jpg",
-        reportaA: "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        reportaA: "1.4 Jefe de Proceso y Calidad (Q. Araceli)",
+        objetivo: "Llevar el control de calidad interno de ambas áreas y procesar las muestras de Serología y Coagulación con oportunidad y confiabilidad.",
+        diarias: [
+          "Toma de muestras.",
+          "Procesar control de calidad interno.",
+          "Procesamiento de muestras del área."
+        ],
+        semanales: [
+          "Llenado de bitácoras e inventario.",
+          "Limpieza del área, así como limpieza y mantenimiento de equipos.",
+          "Seguimiento al control de calidad.",
+          "Apoyo en toma y procesamiento de muestras en otras áreas (sanguínea, ginecológica, cultivos, exudados) y tomas a domicilio (2–3 veces por semana)."
+        ],
+        kpis: [
+          { indicador: "Control de calidad interno", meta: "Resultados dentro de los rangos de la carta control (indicador estadístico)", frecuencia: "Diario" },
+          { indicador: "Bitácoras y mantenimiento de equipos", meta: "Registros al día; limpieza básica semanal y limpieza profunda mensual ejecutadas", frecuencia: "Semanal / Mensual" },
+          { indicador: "Control de reactivos (Coagulación y Serología)", meta: "Registro actualizado de reactivos utilizados y existencias listas para verificaciones", frecuencia: "Quincenal" },
+          { indicador: "Apoyo en toma y procesamiento en otras áreas", meta: "Ejecución conforme al manual en tomas especiales (ginecológicas, cultivos, domicilio)", frecuencia: "2–3 veces por semana" }
+        ]
       },
       "4.5": {
         codigo: "4.5",
-        puesto: "Responsable de Uroanálisis (Matriz)",
-        colaborador: "Q. Marypaz",
+        puesto: "Responsable de Uroanálisis (Matriz Ximentla)",
+        colaborador: "Q. María de la Paz Báez Toquiantzi (Q. Marypaz)",
         iniciales: "MP",
         foto: "fotos/marypaz.jpg",
-        reportaA: "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-        multiRol: [
-          "3.3 Responsable Sanitario - Azteca San Luis Teolocholco",
-          "4.3 Responsable de Parasitología (Matriz)",
-          "4.5 Responsable de Uroanálisis (Matriz)",
-          "5.3 Prospección de Alianzas (con Mtro. Hugo)"
-        ],
+        reportaA: "1.4 Jefe de Proceso y Calidad (Q. Araceli)",
         objetivo: "",
         diarias: [],
         semanales: [],
@@ -1002,51 +1545,126 @@
       },
       "4.6": {
         codigo: "4.6",
-        puesto: "Químico de Proceso (Matriz - Soporte Transversal / Turno)",
-        colaborador: "Q. Braulio",
+        puesto: "Químico de Proceso (Soporte Matriz Ximentla)",
+        colaborador: "Q.C. Braulio Pavón Sánchez",
         iniciales: "QB",
         foto: "fotos/braulio.jpg",
-        reportaA: "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        reportaA: "1.4 Jefe de Proceso (Q. Araceli)",
+        objetivo: "Apoyar en diferentes áreas del laboratorio (toma de muestras sanguíneas, proceso de uroanálisis, parasitología, serología y coagulación, hematología y recepción).",
+        diarias: [
+          "Toma de muestras sanguíneas (martes a domingo, de 7:00 a 10:00 a.m.).",
+          "Transporte de muestras de San Luis Teolocholco a Santa Ana Matriz (martes a domingo).",
+          "Apertura de sucursal San Luis Teolocholco los días domingo y cuadre de caja dominical."
+        ],
+        semanales: [
+          "Procesar las muestras del área asignada, lavado de material y llenado de bitácoras."
+        ],
+        kpis: [
+          { indicador: "Toma y traslado puntual de muestras", meta: "Toma en horario de 7:00 a 10:00 a.m. y entrega puntual de muestras de San Luis a Matriz", frecuencia: "Diario (mar–dom)" },
+          { indicador: "Procesamiento y confiabilidad de resultados", meta: "Resultados procesados correctamente en el área asignada sin errores técnicos", frecuencia: "Diario (mar–dom)" },
+          { indicador: "Tiempo de entrega dominical (San Luis)", meta: "Resultados del domingo entregados en máximo 1 hora (12:00 a 1:00 p.m.)", frecuencia: "Semanal (domingos)" },
+          { indicador: "Cuadre de caja dominical (San Luis)", meta: "Corte de caja cuadrado al cierre del turno dominical", frecuencia: "Semanal (domingos)" }
+        ]
       },
       "5.1": {
         codigo: "5.1",
         puesto: "Recolección de Muestras Ruta y Auxiliar Logístico",
-        colaborador: "Rodrigo",
+        colaborador: "Rodrigo Hernández Hernández",
         iniciales: "RO",
         foto: "fotos/rodrigo.jpg",
-        reportaA: "1.4 Jefe de Proceso, Verificación y Control de Calidad",
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        reportaA: "1.1 Director General / 2.1 Admin. Sucursal Matriz (Q. Juli)",
+        objetivo: "Realizar la recolección y entrega puntual de muestras y resultados en ruta, así como brindar apoyo logístico en distribución de material, compras y encargos de Dirección General.",
+        diarias: [
+          "Recolección de muestras por la mañana y entrega de resultados por la tarde (antes de las 3:00 p.m.)."
+        ],
+        semanales: [
+          "Distribuir material e insumos a sucursales de Azteca y Quántica.",
+          "Llevar muestras (biopsias, Papanicolaous) con el Dr. Pastrana para análisis patológico y recoger los resultados.",
+          "Entregar tubos, vasos y órdenes a médicos de ruta.",
+          "Comprar insumos generales (agua destilada en Puebla/EJK, papel, sanitas, bobinas, productos de limpieza).",
+          "Realizar tomas de muestra a domicilio.",
+          "Atender diligencias y encargos específicos solicitados directamente por Dirección General."
+        ],
+        kpis: [
+          { indicador: "Recolección y entrega de resultados en ruta", meta: "Recolección matutina completa y entrega vespertina antes de las 3:00 p.m.", frecuencia: "Diario" },
+          { indicador: "Distribución de material a sucursales y médicos", meta: "Entrega completa conforme a la solicitud de cada sucursal o médico", frecuencia: "Quincenal / Por solicitud" },
+          { indicador: "Compra de insumos generales", meta: "Surtido completo de la lista autorizada en tiempo", frecuencia: "Quincenal" },
+          { indicador: "Traslado y seguimiento de muestras a Patología", meta: "Entrega el mismo día de recepción y recolección puntual de resultados", frecuencia: "Semanal" },
+          { indicador: "Encargos de Dirección General", meta: "Cumplimiento puntual de diligencias y encargos directos", frecuencia: "Por evento" }
+        ]
       },
       "5.2": {
         codigo: "5.2",
         puesto: "Prospección Médica",
-        colaborador: "Q. Isidro",
+        colaborador: "Q. Isidro Quahquentzi Hernández",
         iniciales: "QI",
         foto: "fotos/isidro.jpg",
-        reportaA: "1.3 Jefe Comercial y Visitas Médicas",
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        reportaA: "1.3 Jefe Comercial y Visitas Médicas (Q. Wendolyne) / 1.1 Director General",
+        objetivo: "Acercar los servicios del laboratorio directamente con los médicos para que envíen pacientes a nuestras sucursales.",
+        diarias: [
+          "Capturar por la mañana el registro de los médicos visitados el día anterior (fecha, nombre, dirección, teléfono, horario de atención y acuerdo o comisión).",
+          "Planear la ruta de visitas por zona (Papalotla, Ayometla, etc.).",
+          "Visitar médicos y entregarles promociones vigentes."
+        ],
+        semanales: [
+          "Revisar en el sistema cuántos pacientes manda cada médico visitado para ver si hubo respuesta o darle seguimiento.",
+          "Canalizar a los médicos nuevos con la sucursal más cercana."
+        ],
+        kpis: [
+          { indicador: "Planeación y visitas médicas diarias", meta: "Cumplir la ruta diaria por región entregando promociones vigentes", frecuencia: "Diario" },
+          { indicador: "Registro completo de visitas", meta: "Capturar cada mañana los datos y acuerdos de los médicos visitados el día anterior", frecuencia: "Diario" },
+          { indicador: "Respuesta y pacientes enviados por médico", meta: "Revisar en sistema el envío de pacientes por médico y dar seguimiento a quienes no han enviado", frecuencia: "Mensual" }
+        ]
       },
-      "5.3": {
-        codigo: "5.3",
-        puesto: "Prospección de Alianzas",
-        colaborador: "Q. Marypaz y Mtro. Hugo",
+      "5.3a": {
+        codigo: "5.3a",
+        puesto: "Prospección de Alianzas e Instituciones",
+        colaborador: "Mtro. Hugo Mestiza Hernández",
         iniciales: "MH",
         foto: "fotos/hugo.jpg",
-        reportaA: "1.3 Jefe Comercial y Visitas Médicas",
-        objetivo: "",
-        diarias: [],
-        semanales: [],
-        kpis: []
+        reportaA: "1.3 Jefe Comercial y Visitas Médicas (Q. Wendolyne) / 1.1 Director General",
+        objetivo: "Buscar convenios con empresas, instituciones y médicos nuevos para atraer más pacientes a las sucursales.",
+        diarias: [
+          "Prospectar nuevos clientes (empresas, instituciones y médicos) y organizar la ruta de visitas.",
+          "Realizar visitas comerciales, incluyendo médicos nuevos detectados en las órdenes de pacientes que llegan a sucursal.",
+          "Reportar diariamente las visitas realizadas y el seguimiento obtenido."
+        ],
+        semanales: [
+          "Gestionar convenios con empresas e instituciones (primer contacto con directivos, validación de convenios actuales, permisos para colocar publicidad como en Yale o CFE y cotizaciones por volumen).",
+          "Participar en la reunión comercial con Q. Wendolyne, Q. Isidro y Q. Marypaz para revisar ingresos por sucursal, médicos activos y zonas donde hace falta reforzar visitas."
+        ],
+        kpis: [
+          { indicador: "Prospección y visitas diarias", meta: "Prospectar 10 clientes nuevos a la semana, dar seguimiento a los actuales y reportar visitas del día", frecuencia: "Diario / Semanal" },
+          { indicador: "Gestión de convenios y publicidad en empresas", meta: "Dar seguimiento continuo a empresas e instituciones para lograr permisos de difusión y cierre de convenios", frecuencia: "Por evento / Mensual" },
+          { indicador: "Visitas a médicos de órdenes nuevas", meta: "Visitar oportunamente a los médicos nuevos detectados en las órdenes de pacientes en sucursal", frecuencia: "Por evento" },
+          { indicador: "Revisión comercial de ingresos y médicos", meta: "Revisar en equipo los ingresos por unidad y el número de médicos que envían trabajo", frecuencia: "Diario / Semanal" }
+        ]
+      },
+      "5.3b": {
+        codigo: "5.3b",
+        puesto: "Prospección de Alianzas y Soporte Técnico Comercial",
+        colaborador: "María de la Paz Báez Toquiantzi (Q. Marypaz)",
+        iniciales: "MP",
+        foto: "fotos/marypaz.jpg",
+        reportaA: "1.3 Jefe Comercial y Visitas Médicas (Q. Wendolyne)",
+        objetivo: "Conseguir convenios con médicos, empresas e instituciones, mantener activas las promociones en plataformas aliadas y brindar asesoría técnica sobre los estudios.",
+        diarias: [
+          "Buscar médicos nuevos y planear la ruta diaria de visitas.",
+          "Visitar médicos e instituciones de lunes a viernes de 9:00 a.m. a 3:00 p.m.",
+          "Anotar cada visita en su registro diario (nombre, dirección, horario de atención y tipo de convenio)."
+        ],
+        semanales: [
+          "Formalizar contratos y convenios con empresas, avisando el mismo día a todas las sucursales para que respeten las condiciones acordadas.",
+          "Subir cada mes las promociones vigentes en las páginas o plataformas de las empresas con convenio (ej. UAT).",
+          "Entregar a Q. Wendolyne el reporte semanal de médicos prospectados y visitas realizadas.",
+          "Apoyar con asesoría técnica en las sucursales de Mexíca (una vez a la semana por llamada/mensaje a Q. Luis Antonio y con visitas los sábados en Chignahuapan)."
+        ],
+        kpis: [
+          { indicador: "Visitas diarias y registro", meta: "Cumplir las visitas de 9:00 a.m. a 3:00 p.m. y entregar registro completo (datos de contacto y convenio)", frecuencia: "Diario" },
+          { indicador: "Cierre de convenios y aviso a sucursales", meta: "Avisar a todas las sucursales las condiciones del convenio el mismo día de su formalización", frecuencia: "Por evento" },
+          { indicador: "Promociones en plataformas con convenio", meta: "Subir las promociones del mes en las páginas de las empresas aliadas (ej. UAT) en los primeros 5 días", frecuencia: "Mensual" },
+          { indicador: "Apoyo y asesoría a sucursales Mexíca", meta: "1 llamada semanal de asesoría a Q. Luis Antonio y visitas los sábados en Chignahuapan", frecuencia: "Semanal" }
+        ]
       }
     };
 
@@ -1054,79 +1672,88 @@
       const data = puestosData[id];
       if (!data) return;
 
-      const avatarHtml = data.foto
-        ? `<img src="${data.foto}" alt="${data.iniciales}" onerror="this.remove()">${data.iniciales}`
-        : data.iniciales;
+      const modalBody = document.getElementById('modalBody');
 
-      let multiHtml = "";
+      let multiRolHtml = '';
       if (data.multiRol && data.multiRol.length > 0) {
-        multiHtml = `
+        multiRolHtml = `
           <div class="multi-roles-list">
-            <strong>Asignación múltiple / Cobertura vinculada:</strong>
+            <strong>Alcance / Responsabilidades Asociadas:</strong>
             <ul>${data.multiRol.map(r => `<li>${r}</li>`).join('')}</ul>
           </div>
         `;
       }
 
+      let avatarHtml = data.foto
+        ? `<img src="${data.foto}" alt="${data.iniciales}" onerror="this.remove()">${data.iniciales}`
+        : data.iniciales;
+
       const objetivoHtml = data.objetivo
         ? `<p>${data.objetivo}</p>`
-        : `<p class="empty-placeholder">[Pendiente de captura en formulario]</p>`;
+        : `<p class="empty-placeholder">[Pendiente de captura de encuesta]</p>`;
 
       const diariasHtml = (data.diarias && data.diarias.length > 0)
-        ? `<ul>${data.diarias.map(d => `<li>${d}</li>`).join('')}</ul>`
-        : `<p class="empty-placeholder">[Pendiente de captura en formulario]</p>`;
+        ? `<ul>${data.diarias.map(item => `<li>${item}</li>`).join('')}</ul>`
+        : `<p class="empty-placeholder">[Pendiente de captura de encuesta]</p>`;
 
       const semanalesHtml = (data.semanales && data.semanales.length > 0)
-        ? `<ul>${data.semanales.map(s => `<li>${s}</li>`).join('')}</ul>`
-        : `<p class="empty-placeholder">[Pendiente de captura en formulario]</p>`;
+        ? `<ul>${data.semanales.map(item => `<li>${item}</li>`).join('')}</ul>`
+        : `<p class="empty-placeholder">[Pendiente de captura de encuesta]</p>`;
 
       const kpisHtml = (data.kpis && data.kpis.length > 0)
-        ? data.kpis.map(k => `<tr><td>${k.indicador}</td><td>${k.meta}</td><td>${k.frec}</td></tr>`).join('')
-        : `<tr><td colspan="3" class="empty-placeholder" style="text-align:center;">[Indicadores pendientes de captura]</td></tr>`;
+        ? `<table class="kpi-table">
+            <thead>
+              <tr>
+                <th>Indicador</th>
+                <th>Meta / Estándar</th>
+                <th>Frecuencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${data.kpis.map(k => `<tr><td>${k.indicador}</td><td>${k.meta}</td><td>${k.frecuencia}</td></tr>`).join('')}
+            </tbody>
+          </table>`
+        : `<p class="empty-placeholder">[Pendiente de captura de encuesta]</p>`;
 
-      const content = `
+      modalBody.innerHTML = `
         <div class="modal-header">
           <div class="modal-avatar">${avatarHtml}</div>
           <div>
-            <h3>${data.puesto}</h3>
-            <p style="color: var(--primary); font-weight: 600;">Código: ${data.codigo} | ${data.colaborador}</p>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">Reporta a: ${data.reportaA || "[Por definir]"}</p>
+            <span class="code">${data.codigo}</span>
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin: 4px 0 2px;">${data.puesto}</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              <strong>Titular:</strong> ${data.colaborador} | <strong>Reporta a:</strong> ${data.reportaA || '[Pendiente]'}
+            </p>
           </div>
         </div>
 
-        ${multiHtml}
+        ${multiRolHtml}
 
         <div class="modal-section">
-          <h4>1. Objetivo Principal del Puesto</h4>
+          <h4>Objetivo del Puesto</h4>
           ${objetivoHtml}
         </div>
 
         <div class="modal-section">
-          <h4>2. Principales Responsabilidades Diarias</h4>
+          <h4>Responsabilidades Diarias</h4>
           ${diariasHtml}
         </div>
 
         <div class="modal-section">
-          <h4>3. Principales Responsabilidades Semanales / Mensuales</h4>
+          <h4>Responsabilidades Semanales / Mensuales</h4>
           ${semanalesHtml}
         </div>
 
         <div class="modal-section">
-          <h4>4. Indicadores Clave de Rendimiento (KPIs)</h4>
-          <table class="kpi-table">
-            <thead>
-              <tr><th>Indicador</th><th>Meta / Estándar</th><th>Frecuencia</th></tr>
-            </thead>
-            <tbody>${kpisHtml}</tbody>
-          </table>
+          <h4>Indicadores Clave de Desempeño (KPIs)</h4>
+          ${kpisHtml}
         </div>
 
         <div class="modal-footer">
-          <button class="btn-print" onclick="window.print()">Imprimir / Exportar Ficha PDF</button>
+          <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
         </div>
       `;
 
-      document.getElementById('modalBody').innerHTML = content;
       document.getElementById('modalOverlay').classList.add('open');
     }
 
@@ -1138,9 +1765,13 @@
       if (e.target.id === 'modalOverlay') closeModal();
     }
 
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeModal();
-    });
+    function filterCards() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.classList.toggle('dimmed', !text.includes(query));
+      });
+    }
 
     function filterBrand(brand, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1148,7 +1779,8 @@
       document.getElementById('searchInput').value = '';
 
       document.querySelectorAll('.card').forEach(card => {
-        if (brand === 'all' || card.getAttribute('data-brand') === brand) {
+        const brands = (card.dataset.brand || '').split(' ');
+        if (brand === 'all' || brands.includes(brand)) {
           card.classList.remove('dimmed');
         } else {
           card.classList.add('dimmed');
@@ -1156,17 +1788,9 @@
       });
     }
 
-    function filterCards() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      document.querySelectorAll('.card').forEach(card => {
-        const text = card.innerText.toLowerCase();
-        if (!q || text.includes(q)) {
-          card.classList.remove('dimmed');
-        } else {
-          card.classList.add('dimmed');
-        }
-      });
-    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
   </script>
 </body>
 </html>
